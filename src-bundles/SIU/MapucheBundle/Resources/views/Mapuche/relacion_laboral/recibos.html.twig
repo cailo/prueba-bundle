@@ -1,0 +1,43 @@
+{% extends '@SIUMapuche/Mapuche/relacion_laboral/agente_relacion_laboral.html.twig' %}
+
+{% set tab = 'recibos' %}
+
+{% block tabcontent %}
+
+    {% if pagination is not empty %}
+        <div class="table-wrap">
+            <table class="table table-hover table-striped table-bordered">
+                <thead>
+                <tr>
+                    <th>Liquidación</th>
+                    <th>Periodo</th>
+                    <th>N° Recibo</th>
+                    <th>Fecha</th>
+                    <th>Descarga</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for recibo in pagination %}
+                    <tr>
+                        <td>{{recibo.desc_liqui|default('-')}}</td>
+                        <td>{{ "%02d"|format(recibo.per_limes) }}  / {{ recibo.per_liano }} </td>
+                        <td>{{ "%05d"|format(recibo.recibo) }}</td>
+                        <td>{{ recibo.fecha_emision|date("d/m/Y") }}</td>
+                        <td>
+                            <a href="{{ path('mapuche_recibo_descarga', {'recibo': recibo.recibo , 'liquidacion': recibo.liquidacion}) }}">
+                                <span class="glyphicon glyphicon-download"></span>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+        <div class="text-center">
+            {{ knp_pagination_render(pagination) }}
+        </div>
+    {% else %}
+        No se han encontrado recibos de sueldo para descargar.
+    {% endif %}
+{% endblock %}

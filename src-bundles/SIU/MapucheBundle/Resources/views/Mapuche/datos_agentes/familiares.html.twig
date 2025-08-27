@@ -1,0 +1,40 @@
+{% extends '@SIUMapuche/Mapuche/layout/MapucheLayout.html.twig' %}
+
+{% block titulo %}Mi Familia{% endblock%}
+
+{% block content %}
+    {% if familiares %}
+        <div class="table-wrap">
+            <table class="table table-bordered table-striped table-hover">
+                <thead>
+                    <tr>
+                        <th>Apellido y Nombre</th>
+                        <th>Parentesco</th>
+                        <th>Documento</th>
+                        <th>Fecha Nac.</th>
+                        <th>Obra Social</th>
+                        <th>Estado Civil</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for familiar in familiares %}
+                        <tr>
+                            <td>{{familiar.familiar}}</td>
+                            <td>{{familiar.desc_parentesco}}</td>
+                            <td>{{familiar.documento}}</td>
+                            {% if familiar.fecha_nacimiento is not empty %}
+                                <td>{{familiar.fecha_nacimiento|date("d/m/Y")}}</td>
+                            {% else %}
+                                <td>S/D</td>
+                            {% endif %}
+                            <td>{{familiar.desc_obra_social|default('-')}}</td>
+                            <td>{{familiar.estado_civil | default("S/D")}}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        No hay familiares relacionados con el agente
+    {% endif %}
+{% endblock %}

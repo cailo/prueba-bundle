@@ -1,0 +1,20 @@
+{% extends '@SIUMapuche/Mapuche/layout/MapucheLayoutTab.html.twig' %}
+
+{% set tab = tab|default('cargos') %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link href="{{ asset('bundles/siumapuche/css/MapucheStyle.css')}}" rel="stylesheet" />
+{% endblock %}
+
+{% block titulo %}Relación Laboral{% endblock %}
+
+{% block pretabs %}
+     {{ render(controller('SIU\\MapucheBundle\\Controller\\MapucheController::datosAgenteEmpleadorAction')) }}
+{% endblock %}
+
+{% block tabs %}
+    <li id="cargos"><a href="{{ path('mapuche_agente_cargos') }}" data-pjax>Cargos</a></li>
+    <li id="recibos"><a href="{{ path('mapuche_recibos') }}" data-pjax>Recibos de Sueldo</a></li>
+    <li id="retenciones"><a href="{{ path('mapuche_agente_retencion') }}" data-pjax>Retenciones de Ganancias</a></li>
+{% endblock %}

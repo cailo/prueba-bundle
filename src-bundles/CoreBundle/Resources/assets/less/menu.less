@@ -1,0 +1,64 @@
+.nav-sidebar {
+  li {
+    border-bottom: 1px solid #e7e7e7;
+
+    a {
+      outline: 0;
+      padding-right: 20px;
+      padding-left: 20px;
+    }
+  }
+
+  .first {
+    border-top: 1px solid #e7e7e7;
+  }
+
+  li.active-menu > a {
+    border-right: 5px solid @brand-primary;
+  }
+
+  > li.active > a {
+    background-color: #EEEEEE;
+  }
+
+  ul.menu_level_1  {
+    background-color: #fafafa;
+
+    li {
+      border-bottom: none !important;
+
+      a {
+        padding-left: 50px
+      }
+    }
+  }
+}
+
+.mini-navbar .menu_level_1 {
+  background-color: inherit;
+}
+
+.menu-icon {
+  margin-right: 5px;
+}
+
+.fa.arrow-menu:before {
+  content: "\f104";
+}
+
+.active > a > .fa.arrow-menu:before {
+  content: "\f107";
+}
+
+.navbar-scroll {  
+  overflow: auto;
+  overflow-x: hidden;
+  height: 65vh;
+}
+
+@media only screen and (max-height: 640px) {
+    .navbar-scroll {
+      height: 50vh;
+      overflow-y: auto;
+    }
+  }

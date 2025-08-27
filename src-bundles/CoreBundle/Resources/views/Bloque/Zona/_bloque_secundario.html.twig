@@ -1,0 +1,17 @@
+{% if is_granted('view', bloque) %}
+<div class='col-md-6 bloque-contenedor' data-url="{{ path('bloque_render', {bloqueId: id, 'zona': zona}) }}">
+    <div id="{{ id }}" class="ibox">
+        <div class="ibox-title">
+            <h5>{{ bloque.nombre }}</h5>
+        </div>
+        <div class="ibox-content" style="display: none"></div>
+        <div class="ibox-content loading-content text-center">
+             <i class="fa fa-refresh fa-spin fa-3x"></i>
+        </div>
+        <div class="ibox-content error-message hidden text-center">
+            <i class="fa fa-warning fa-3x"></i><br />
+            <p>Ups!... Disculpe, hubo un problema cargando este bloque.</p>
+        </div>
+    </div>
+</div>
+{% endif %}

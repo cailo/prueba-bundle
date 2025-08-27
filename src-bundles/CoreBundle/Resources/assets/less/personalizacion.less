@@ -1,0 +1,153 @@
+/* COLOR PRINCIPAL */
+@brand-primary: #005185;
+@media screen and (max-width: 480px) {
+    .nav {
+        padding-left:2px;
+        padding-right:2px;
+    }
+    .nav li {
+        display:block !important;
+        width:100%;
+        margin:0px;
+    }
+    .nav li.active {
+        border-bottom:1px solid #ddd!important;
+        margin: 0px;
+    }
+}
+/* RESPONSIVE TABLE */
+@media (max-width: 767px) {
+  .table-wrap table,
+  .table-wrap thead,
+  .table-wrap tbody,
+  .table-wrap th,
+  .table-wrap td,
+  .table-wrap tr {
+	display: block;
+  }
+  .table-wrap tr:not(:first-child) {
+	padding-top: 5px;
+  }
+  .table-wrap thead tr {
+    position: absolute;
+    top: -9999px;
+    left: -9999px;
+  }
+  .table-wrap td {
+    border: none;
+    border-bottom: 1px solid #eee;
+    position: relative;
+    padding-left: 50%!important;
+    white-space: normal;
+	text-align: left;
+  }
+  .table-wrap td:before {
+    position: absolute;
+    top: 8px;
+    left: 15px;
+    width: 45%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    text-align: left;
+    font-weight: bold;
+  }
+  .table-wrap td:first-child {
+    padding-top: 17px;
+  }
+  .table-wrap td:last-child {
+    padding-bottom: 16px;
+  }
+  .table-wrap td:first-child:before {
+    top: 17px;
+  }
+  .table-wrap td:before {
+    content: attr(data-title);
+  }
+}
+
+/* TOUR */
+
+.popover-title {
+	background: #005185 !important;
+}
+
+
+/* FONDO COLUMNA IZQUIERDA */
+body.fixed-sidebar .navbar-static-side {
+	background-color: #005185;
+}
+
+body.fixed-sidebar .navbar-fixed-side {
+    display: block;
+    position: fixed;
+	width: 220px;
+	background-color: #005185;
+}
+
+/* COLOR EFECTO ITEMS MENU */
+.navbar-default .nav > li.active,
+.navbar-default .nav > li.hover,
+.navbar-default .nav > li.focus,
+.navbar-default .nav > li > a:active,
+.navbar-default .nav > li > a:hover,
+.navbar-default .nav > li > a:focus {
+	background-color: #2b6ba2;
+}
+
+
+/* COLOR BORDE ELEMENTOS NAVEGACION */
+.navbar-default {
+  .nav {
+    > li.active {
+      border-left: 4px solid #032c4e;
+    }
+  }
+}
+
+.slimScrollDiv {
+	height: auto !important;
+}
+.slimScrollDiv .sidebar-collapse {
+	height: auto !important;
+}
+/* LINEAS PERFIL USUARIO */
+.user-profile-link {
+	border-top: solid 1px #2b6ba2 !important;
+	border-bottom: solid 1px #2b6ba2 !important;
+}
+
+
+/* BORDE SUPERIOR HEADING */
+.page-heading {
+	border-top: 4px solid #2b6ba2;
+}
+
+
+/* BORDE SUPERIOR APLICACIONES */
+.ibox-title {
+	border-color: #a5d0f7;
+}
+
+
+/* ICONO APLICACIONES */
+.fa-th:before {
+	/*content: "\f0ae";*/
+	color: #bbb;
+	font-size: 20px;
+}
+
+
+/* BARRA DE PROGRESO */
+
+#nprogress .bar {
+    background: #005185;
+}
+
+#nprogress .spinner-icon {
+	border: solid 2px transparent;
+	border-top-color: #005185;
+	display: none;
+}
+
+

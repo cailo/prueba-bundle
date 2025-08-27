@@ -1,0 +1,68 @@
+{% extends '@SIUMapuche/Mapuche/relacion_laboral/agente_relacion_laboral.html.twig' %}
+
+{% set tab = 'retenciones' %}
+
+{% block tabcontent %}
+<div class="row">
+    <div class="col-md-12">
+        {% if retenciones_anuales %}
+        <div class="col-md-4" style="padding-left: 0px;">
+            <table class="table table-bordered table-striped">
+                <caption>Informe Anual de Retención</caption>
+                <thead>
+                    <tr>
+                        <th>Año</th>
+                        <th>Monto</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for fila in retenciones_anuales %}
+                    <tr>
+                        <td>{{ fila.anio }}</td>
+                        <td>
+                            $ {{ fila.retencion|number_format(2, ',', '.')}}
+                        </td>
+                        <td>
+                            <a href="{{ path('mapuche_retencion_anual_descarga', {'anio': fila.anio }) }}">
+                                <span class="glyphicon glyphicon-download"></span>
+                            </a>
+                        </td>			  			
+                    </tr>	
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+        {% if retenciones_mensuales %}
+        <div class="col-md-8" style="max-height: 600px; overflow:scrollp; padding: 0px;">
+            <table class="table table-bordered table-striped">
+                <caption>Listado de Retenciones Mensuales para el año {{ anio }}</caption>
+                <thead>
+                    <tr>
+                        <th>Periodo</th>
+                        <th>Retención</th>
+                        <th></th>			  			
+                    </tr>
+                </thead>
+                <tbody>
+                {% for fila in retenciones_mensuales %}
+                    <tr>
+                        <td>{{ "%02d"|format(fila.mes) }}  / {{ anio }}</td>
+                        <td>$ {{ fila.retencion|number_format(2, ',', '.') }}</td>
+                        <td>
+                            <a href="{{ path('mapuche_retencion_mensual_descarga', {'mes': fila.mes }) }}">
+                                <span class="glyphicon glyphicon-download"></span>
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+            Sin retenciones mensuales relacionados con el agente
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

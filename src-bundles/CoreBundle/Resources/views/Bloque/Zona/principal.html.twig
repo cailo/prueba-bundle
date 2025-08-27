@@ -1,0 +1,28 @@
+<!-- Inicio de bloques activos Zona: "Principal" -->
+<div class='bloques-zona-principal'>
+{% for id, bloque in visibles %}
+    {{ include('@Core/Bloque/Zona/_bloque_principal.html.twig', { 'id': id, 'bloque': bloque, 'zona': zona })}}
+{% endfor %}
+</div>
+<!-- Fin de bloques activos Zona: "Principal" -->
+
+{% block javascripts %}
+<script>
+    $(function(){
+        $('.bloques-zona-principal').children('.ibox').each(function(){
+            var url = $(this).attr("data-url");
+          	var href = $(this).hash;
+
+            if ( url != '') {
+            	// ajax load from data-url
+                $(this).load(url, function( response, status, xhr ) {
+                    if ( status == "error" ) {
+                        $(this).find('.loading-content').addClass('hidden');
+                        $(this).find('.error-message').removeClass('hidden').addClass('show');
+                    }
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends '@Core/Layout/titlepage.html.twig' %}
+
+{% set tab = tab|default('') %}
+
+{% block contenido %}
+    <div class="ibox">
+        <div class="ibox-content">
+            {% block pretabs %}{% endblock %}
+
+            <ul class="nav nav-tabs">
+                {% block tabs %}{% endblock %}
+            </ul>
+            <div class="panel-body panel-body-tabs">
+                {% block tabcontent %}{% endblock %}
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        var tab = "{{ tab }}";
+        $('.nav-tabs #' + tab).addClass('active');
+    </script>
+{% endblock %}

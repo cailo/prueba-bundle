@@ -1,0 +1,58 @@
+@base: #F1F0EC;
+@navy: @brand-primary;
+@btn-unq: #979684;
+@sidebar-color: @brand-primary;
+
+body {
+  background-color: @sidebar-color;
+}
+
+.navbar-fixed-top, .navbar-static-top {
+  background-color: @base;
+}
+
+#page-wrapper {
+  background-color: @gray;
+  min-width: 280px;
+}
+
+.page-heading {
+  border-top: 4px solid #B3B4A4;
+}
+
+.navbar-default {
+  .nav {
+    > li > a:hover, > li > a:focus {
+      background-color: darken(@sidebar-color, 5%);
+    }
+
+    > li > a {
+      color: white;
+    }
+
+    > li.active > a {
+      color: white;
+    }
+
+    > li.active {
+      background-color: darken(@sidebar-color, 5%);
+      border-left: 4px solid #c1022c;
+    }
+  }
+}
+
+.ibox-unq {
+  background-color: @base;
+
+  .ibox-title {
+    background-color: @base;
+  }
+
+  .ibox-content {
+    background-color: @base;
+  }
+}
+
+.ibox-title {
+  border-color: #DADAD2;
+}

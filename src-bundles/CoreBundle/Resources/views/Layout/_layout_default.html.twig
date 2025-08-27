@@ -1,0 +1,36 @@
+{% extends '@Core/base.html.twig' %}
+
+{% block body %}
+    <div id="wrapper">
+   {% if login is defined  and login == true %}
+        <nav class="navbar-default navbar-fixed-side" style="background-color: {{ ambiente_color }}">
+            {% include '@Core/Layout/_leftmenu.html.twig' %}
+        </nav>
+    {% endif %}
+        <div id="page-wrapper">
+        {% if login is defined  and login == true %}
+            {% include '@Core/Layout/_topbar.html.twig' %}
+        {% endif %}
+            <div id="pjax-container">
+                {% block container %}{% endblock %}
+            </div>
+
+            <div class="footer">
+                <span>
+                    {{ nombre_institucion }}
+                </span>
+                <span class="pull-right hidden-xs">
+                    SIU-Huarpe - {{ version }}
+                </span>
+            </div>
+
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    {% for file in encore_entry_js_files('main_js') %}
+        <script src="{{ util.url ~ file }}"></script>
+    {% endfor %}
+{% endblock %}

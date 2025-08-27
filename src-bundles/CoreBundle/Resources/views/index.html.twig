@@ -1,0 +1,21 @@
+{% extends '@Core/Layout/basic.html.twig' %}
+
+{% block page_heading %}
+    <h2>Inicio</h2>
+{% endblock %}
+
+{% block content %}
+    <div class="row">
+        <div id='indicadores' class="col-md-3 col-md-push-9">
+            {{ render(controller('CoreBundle\\Controller\\BloqueController::bloquesAction', { zona:'indicadores'})) }}
+        </div>
+        <div class="col-md-12">
+            {{ render(controller('CoreBundle\\Controller\\BloqueController::bloquesAction', { zona: 'principal' })) }}
+            {{ render(controller('CoreBundle\\Controller\\BloqueController::bloquesAction', { zona: 'secundario' })) }}
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+{% endblock %}

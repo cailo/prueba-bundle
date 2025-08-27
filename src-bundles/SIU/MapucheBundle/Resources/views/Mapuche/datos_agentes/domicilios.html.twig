@@ -1,0 +1,53 @@
+
+	{% if domicilios %}
+		{% set principal = domicilios | first %}
+				<div class="col-md-4">
+			  		<label class="agente-info">Teléfono : </label><b> {{principal.telefono | default("Sin Datos")}}</b>
+			  	</div>
+			  	<div class="col-md-4">
+			  		<label class="agente-info">Teléfono Celular :</label><b> {{principal.telefono_celular | default("Sin Datos")}}</b>
+			  	</div>
+			  	<div class="col-md-4">
+			  		<label class="agente-info">Teléfono Fax : </label><b> {{principal.telefono_fax | default("Sin Datos")}}</b>
+			  	</div>
+			  	<div class="col-md-12">
+			  		<label class="agente-info">E-mail : </label><b> {{principal.correo_electronico | default("Sin Datos")}}</b>
+			  	</div>
+			  	<div class="col-md-1">
+			  		<label class="agente-info"><u>Domicilio/s</u></label>
+		</div>
+		<div class="col-md-12">
+			<div class="table-wrap">
+				<table class="table table-bordered">
+			  		<thead>
+		                <tr>
+		                    <th>Calle</th>
+		                    <th>Numero</th>
+		                    <th>Piso</th>
+		                    <th>Departamento</th>
+		                    <th>Código Postal</th>
+		                    <th>Localidad</th>
+		                    <th>Provincia</th>
+		                </tr>
+		            </thead>
+		            <tbody>
+		                {% for domicilio in domicilios %}
+		                    <tr {% if domicilio.domprincipal %} class="success" {% endif %}>
+		                        <td>{{ domicilio.calle }}</td>
+		                        <td>{{ domicilio.numero }}</td>
+		                        <td>{{ domicilio.piso }}</td>
+		                        <td>{{ domicilio.dpto_oficina }}</td>
+		                        <td>{{ domicilio.codigo_postal }}</td>
+		                        <td>{{ domicilio.desc_localidad }}</td>
+		                        <td>{{ domicilio.descripcion_pcia }}</td>
+		                    </tr>
+		                {% endfor %}
+		            </tbody>
+			  	</table>
+			</div>
+		</div>
+	{% else %}
+	        No hay domicilios relacionados con el agente
+	{% endif %}
+
+

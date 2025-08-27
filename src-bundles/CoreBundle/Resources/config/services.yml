@@ -1,0 +1,92 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+    CoreBundle\:
+        resource: '../../*'
+        exclude: '../../{Entity,Instalador}'
+    CoreBundle\Controller\:
+        resource: '../../Controller'
+        tags: ['controller.service_arguments']
+    
+    CoreBundle\Controller\BloqueController:
+        calls:
+            - method: setCoreBloqueManager
+              arguments:
+                  - '@CoreBundle\Bloque\BloqueManager'
+    CoreBundle\Routing\HuarpeLoader:
+        arguments: ['@service_container']
+        tags:
+            - { name: routing.loader }
+
+    CoreBundle\Menu\MenuProvider:
+        arguments:
+            - '@knp_menu.factory'
+            - '@security.token_storage'
+            - '@security.authorization_checker'
+            - '%core.menu%'
+        tags:
+            - { name: knp_menu.provider }
+
+    CoreBundle\Bloque\BloqueManager:
+        arguments: 
+            - '@security.token_storage'
+
+    CoreBundle\Bloque\BloquePrincipal:
+        abstract: true
+        calls:
+            - [ setTwig, ['@twig']]
+            - [ setSecurityToken, ['@security.token_storage']]
+            - [ setSecurityAutorization, ['@security.authorization_checker']]
+            - [ setRouter, ['@router']]
+
+    CoreBundle\EventListener\WebServiceExceptionListener:
+        arguments: [ '@twig', '@logger', '%kernel.debug%' ]
+        calls:
+             - [setContainer, ['@service_container']]
+        tags:
+            - { name: kernel.event_listener, event: kernel.exception, method: onKernelException }
+
+    CoreBundle\EventListener\RouteSecurityListener:
+        arguments: [ '@router', '@security.authorization_checker' ]
+        tags:
+            - { name: kernel.event_listener, event: kernel.controller, method: onKernelController }
+
+    CoreBundle\Twig\CoreTwigExtension:
+        arguments: ['@service_container']
+        tags:
+            - { name: twig.extension }
+            
+    OneLogin\Saml2\Auth: '@onelogin_auth'
+
+    CoreBundle\Service\UtilsService:
+        calls:
+            - [setRequestStack, ['@request_stack']]
+            - [setUrlAlias, ['%portal_url_alias%']]
+        #    - [setIntranetNetworks, [ %utils.intranet.networks% ]] ## POR AHORA DESHABILITADO
+
+    CoreBundle\Security\Authorization\Voter\BloqueVoter:
+        arguments: [ '@OneLogin\Saml2\Auth' ]
+        public: false
+        tags:
+            - { name: security.voter }
+
+    CoreBundle\Security\Role\SamlRoleManager:
+        arguments: [ '@OneLogin\Saml2\Auth', '@session' ]
+
+    CoreBundle\Security\User\SimpleSamlUserProvider:
+        arguments:
+            - '@CoreBundle\Security\Role\SamlRoleManager'
+            - '%idp.atributo_legajo%'
+
+    CoreBundle\Security\Role\HuarpeRoleProvider:
+        tags:
+            - { name: huarpe.role.provider }
+
+    CoreBundle\Service\RecaptchaService:
+        arguments: ['@google.recaptcha.api','@logger', '%seguridad_recaptcha_clave%']
+
+    google.recaptcha.api:
+      class: GuzzleHttp\Client
+      arguments: ['%google.recaptcha.api%','@logger']

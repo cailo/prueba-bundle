@@ -1,0 +1,26 @@
+{% extends '@SIUMapuche/Mapuche/layout/MapucheLayout.html.twig' %}
+
+{% block titulo %}  	Datos Personales  {% endblock %}
+
+{% block content %}
+	<div class="col-md-8">
+			<h1 style="margin-top: 0px;"><b>{{ agente.apellido }}, {{ agente.nombre }} </b></h1>
+			<label class="agente-info text-left">Mi Documento : </label> <b> {{ agente.tipo_documento}} {{ "%08d"|format(agente.numero_documento) }} </b></br>
+			<label class="agente-info text-left">Mi CUIL			  : </label> <b> {{ agente.cuil}} </b></br>
+			<label class="agente-info">Mi Legajo         : </label> <b> {{ "%05d"|format(agente.legajo) }}</b></br>
+			<label class="agente-info">Mi Nacimiento  : </label> <b>{{agente.fecha_nacimiento | default("S/D") |date("d/m/Y")}}</b></br>
+	</div>
+	<div class="col-md-3">
+		<div class="user" style="background-image:url( data:image/jpeg;base64,{{perfil}} )">
+		</div>
+	</div>
+	<div class="col-md-12">
+		 <fieldset class=" scheduler-border">
+		  	<legend class="agente-info scheduler-border">Información de Contacto</legend>
+		  		{{ render(controller('SIU\\MapucheBundle\\Controller\\MapucheController::agenteDomiciliosAction')) }}
+		 </fieldset>
+	</div>
+	
+	
+{% endblock %}
+

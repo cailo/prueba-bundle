@@ -1,0 +1,44 @@
+{% extends '@SIUMapuche/Mapuche/layout/MapucheLayoutTab.html.twig' %}
+
+{% set tab = tab|default('vacaciones') %}
+
+{% block titulo %}Mis Vacaciones y Licencias{% endblock %}
+
+{% block pretabs %}
+     <label class="agente-info">Mis días pendientes de vacaciones: </span> <b>{{saldo_dias.saldo}}</b></label>
+     <div class="animated fadeInLeft">
+        <label class="agente-info"><p>Mi crédito/saldo de vacaciones: </p></label>
+        <div class="col-md-14">
+            <table class="table table-striped table-bordered">
+                <thead>
+                    <tr>
+                        <th>{{anio - 1}}</th>                        
+                        <th>{{anio}}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="col-md-6">
+                            <p class="font-weight-bold">Crédito: {{saldo_anio_anterior.credito}} días</p>
+                            <p class="font-weight-bold">Saldo: {{saldo_anio_anterior.saldo}} días disponibles.</p>
+                            <!--
+                            <p class="alert alert-info small" role="alert">
+                                Recordá que podés pasar 1/3 del crédito de vacaciones de este período  para el año {{anio + 1}}                            
+                            </p>
+                            -->
+                        </td>
+                        <td  class="col-md-6">
+                            <p class="font-weight-bold">Crédito: {{saldo_anio_actual.credito}} días</p>
+                            <p class="font-weight-bold">Saldo: {{saldo_anio_actual.saldo}} días disponibles.</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>    
+    </div>
+{% endblock %}
+
+{% block tabs %}
+    <li id="vacaciones"><a href="{{ path('mapuche_vacaciones') }}" data-pjax>Vacaciones</a></li>
+    <li id="licencias"><a href="{{ path('mapuche_licencias') }}" data-pjax>Licencias</a></li>
+{% endblock %}

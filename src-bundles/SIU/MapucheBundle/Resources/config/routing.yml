@@ -1,0 +1,80 @@
+
+mapuche_recibos:
+    path:     /servicios/mapuche/recibos/{pagina}
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::recibosAction, pagina: 1 }
+    requirements:
+        pagina: \d+
+    options:
+        roles: [ ROLE_EMPLEADO ]
+
+mapuche_recibo_descarga:
+    path: /servicios/mapuche/recibo/{recibo}/{liquidacion}
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::reciboDescargaAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+        
+mapuche_agente:
+    path: /servicios/mapuche/agente
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::datosAgenteAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+
+mapuche_agente_cargos:
+    path: /servicios/mapuche/agente/cargos
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteCargosAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+
+mapuche_agente_domicilios:
+    path: /servicios/mapuche/agente/domicilios
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteDomiciliosAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+
+mapuche_agente_familiares:
+    path: /servicios/mapuche/agente/familiares
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteFamiliaresAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+  
+mapuche_agente_retencion:
+    path: /servicios/mapuche/retencion
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteRetencionesAction	}
+    options:
+        roles: [ ROLE_EMPLEADO ]
+        
+mapuche_retencion_mensual_descarga:
+    path: /servicios/mapuche/retencion/{mes}
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::retencionMensualDescargaAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+        
+mapuche_retencion_anual_descarga:
+    path: /servicios/mapuche/retencion/{anio}/anual
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::retencionAnualDescargaAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+  
+mapuche_vacaciones:
+    path: /servicios/mapuche/vacaciones
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteVacacionesAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+  
+mapuche_licencias:
+    path: /servicios/mapuche/licencias
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteLicenciasAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+  
+mapuche_agente_imagen:
+    path: /servicios/mapuche/imagen
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteImagenAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]
+  
+mapuche_agente_laboral:
+    path: /servicios/mapuche/retencion
+    defaults: { _controller: SIU\MapucheBundle\Controller\MapucheController::agenteRelacionLaboralAction }
+    options:
+        roles: [ ROLE_EMPLEADO ]

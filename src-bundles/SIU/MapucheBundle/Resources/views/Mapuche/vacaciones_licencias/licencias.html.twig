@@ -1,0 +1,42 @@
+{% extends '@SIUMapuche/Mapuche/vacaciones_licencias/vacacionesLicencias.html.twig' %}
+
+{% set tab = 'licencias' %}
+
+{% block tabcontent %}
+    
+	{% for licencias in data %}
+		
+		<div class="col-md-12">
+				{% if licencias.detalle|length > 0 %}
+					<div class="table-wrap">
+						<table class="table table-hover table-striped table-bordered">
+							<thead>
+								<tr>
+									<th>Descripción Licencia</th>
+									<th>Fecha Desde</th>
+									<th>Fecha Hasta</th>
+									<th>% Remuneración</th>
+                                    <th>Observaciones</th>
+								</tr>
+							</thead>
+							<tbody>
+									{% for licencia in licencias.detalle %}
+										<tr class="{{licencia.fecha_desde|date("Y") == "now"|date("Y") ? "" : "warning" }}">
+											<td>{{licencia.descripcion}}</td>
+											<td>{{licencia.fecha_desde|date("d/m/Y")}}</td>
+											<td>{{licencia.fecha_hasta|date("d/m/Y")}}</td>
+											<td>{{licencia.porcremuneracion}}</td>
+                                            <td>{{licencia.observacion}}</td>
+										</tr>
+									{% endfor%}
+							</tbody>
+						</table>
+					</div>
+				{% else %}
+		  			<div class="alert alert-warning" role="alert"><strong>Opps!</strong>  No hay registros para mostrar </div>
+		  		{% endif %}
+		</div>
+		
+	{% endfor %}
+
+{% endblock %}

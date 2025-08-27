@@ -1,0 +1,8 @@
+core:
+    menu:
+        main:
+            items:
+                Inicio:
+                    icon: fa fa-home
+                    route: homepage
+                    orden: 0

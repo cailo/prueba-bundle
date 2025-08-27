@@ -1,0 +1,17 @@
+<script type="text/javascript">
+    $(document).ready(
+            function() {
+                // defino los datos para armar el appLauncher
+                var appLauncherData = {{ app.user.appLauncherData | raw }};
+                // funcion js que contiene la logica js para logout
+                var fnc_js_salir = function () {
+                    window.location.href = "{{ path('logout') }}";
+                };
+                appLauncher.init({
+                    container:  "#top_menu",
+                    data: appLauncherData,
+                    js_salir: fnc_js_salir
+                });
+            }
+    );
+</script>

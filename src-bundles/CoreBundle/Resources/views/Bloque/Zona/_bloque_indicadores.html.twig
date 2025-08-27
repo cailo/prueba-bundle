@@ -1,0 +1,22 @@
+{% if is_granted('view', bloque) %}
+    <div class="ibox bloque" data-render-url="{{ path('bloque_render', {bloqueId: id, zona:zona}) }}" id="{{ id }}">
+        <div class="ibox-title bloque-heading">
+            <h5>{{ bloque.nombre }}</h5>
+            <div class="ibox-tools">
+                <a class="ocultar">
+                    <i class="fa fa-times"></i>
+                </a>
+                <a class="mostrar">
+                    <i class="glyphicon glyphicon-eye-open"></i>
+                </a>
+            </div>
+        </div>
+        <div class="ibox-content bloque-content" style="display: none"></div>
+        <div class="ibox-content loading-content">
+             <i class="fa fa-refresh fa-spin fa-3x"></i>
+        </div>
+        <div class="ibox-content error-content">
+            <i class="fa fa-warning fa-3x"></i>
+        </div>
+    </div>
+{% endif %}

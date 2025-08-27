@@ -1,0 +1,23 @@
+<div class="row border-bottom">
+    <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+    {% if login is defined  and login == true %}
+        <div class="navbar-header">
+            <a class="navbar-minimalize minimalize-styl-2 btn btn-primary " href="#" style="background-color: {{ ambiente_color }}">
+                <i class="fa fa-bars"></i>
+            </a>
+        </div>
+
+        {# solo si, appLauncherData viene vacío, ver issue 65 #}
+        {% if app.user.appLauncherData is not empty %}
+            {{ knp_menu_render('top', {'allow_safe_labels': true}) }}
+        {% endif %}
+
+        <ul id="top_menu" class="nav navbar-top-links navbar-right">
+
+            {{ include('@Core/Menu/topmenu.html.twig') }}
+
+
+        </ul>
+    {% endif %}
+    </nav>
+</div>

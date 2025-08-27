@@ -1,0 +1,13 @@
+<!-- Inicio de bloques activos Zona: "Indicadores" -->
+<div class="bloques-activos" data-orden-path="{{ path('bloque_orden') }}" data-ocultar-path="{{ path('bloque_ocultar') }}">
+    {% for id, bloque in visibles %}
+        {{ include('@Core/Bloque/Zona/_bloque_indicadores.html.twig', { 'id': id, 'bloque': bloque , 'zona':zona})}}
+    {% endfor %}
+</div>
+
+<div class="bloques-inactivos">
+    {% for id, bloque in ocultos %}
+        {{ include('@Core/Bloque/Zona/_bloque_indicadores.html.twig', { 'id': id, 'bloque': bloque, 'zona':zona })}}
+    {% endfor %}
+</div>
+<!-- Fin de bloques activos Zona: "Indicadores" -->

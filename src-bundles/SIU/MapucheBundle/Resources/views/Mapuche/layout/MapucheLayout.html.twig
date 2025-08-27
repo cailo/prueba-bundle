@@ -1,0 +1,11 @@
+{% extends '@Core/Layout/basic.html.twig' %}
+
+
+{% block stylesheets %}
+	{{ parent() }}
+	<link href="{{ asset('bundles/siumapuche/css/MapucheStyle.css')}}" rel="stylesheet" />
+{% endblock %}
+
+{% block page_heading %}
+	<h2>{% block titulo %}{% endblock%}</h2>
+{% endblock%}

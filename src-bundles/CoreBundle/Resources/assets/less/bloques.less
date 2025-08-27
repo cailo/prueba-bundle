@@ -1,0 +1,56 @@
+.bloque {
+  .loading-content {
+    display: none;
+    text-align: center;
+  }
+
+  .error-content {
+    display: none;
+    text-align: center;
+  }
+}
+
+.bloques-inactivos {
+  .ocultar, .ibox-content {
+      display: none;
+  }
+
+  .ibox {
+      margin-bottom: 5px;
+  }
+  opacity: 0.5;
+}
+
+.bloques-activos {
+  .ibox-title {
+      cursor: move;
+  }
+
+  .mostrar {
+      display: none;
+  }
+
+  .bloque.loading .loading-content {
+    display: block;
+  }
+
+  .bloque.error .error-content {
+    display: block;
+  }
+}
+
+.bloque-placeholder {
+  border: 1px dashed;
+  margin: 0 1em 1em 0;
+  height: 100px;
+  background-color: #fffff2;
+  width: 100%;
+  .border-bottom-radius((@panel-border-radius - 1));
+  .border-top-radius((@panel-border-radius - 1));
+}
+
+.ui-sortable-helper {
+  -webkit-box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+  -moz-box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+  box-shadow: 10px 10px 5px 0px rgba(0,0,0,0.75);
+}

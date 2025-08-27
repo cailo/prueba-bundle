@@ -1,0 +1,36 @@
+<div class="ibox bloque">
+    <div class="ibox-title bloque-heading">
+        <h5>{{ nombre }}</h5>
+        <div class="ibox-tools">
+            <a class="ocultar">
+                <i class="fa fa-times"></i>
+            </a>
+            <a class="mostrar">
+                <i class="glyphicon glyphicon-eye-open"></i>
+            </a>
+        </div>
+    </div>
+    <div class="ibox-content bloque-content">
+        <div class="row">
+            <div class="col-xs-3">
+                {% if link %}
+                <a class='bloque-link' href="{{ link }}">
+                {% endif %}
+                    <i class="{{ icono }} fa-3x"></i>
+                {% if link %}
+                </a>
+                {% endif %}
+            </div>
+            <div class="col-xs-9 text-right">
+                {% if link %}
+                <a class='bloque-link' href="{{ link }}">
+                {% endif %}
+                    <h2 class="font-bold">{{ info }}</h2>
+                {% if link %}
+                </a>
+                {% endif %}
+                {{ extra }}
+            </div>
+        </div>
+    </div>
+</div>

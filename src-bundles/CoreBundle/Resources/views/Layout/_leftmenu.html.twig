@@ -1,0 +1,23 @@
+<div class="sidebar-collapse">
+    <div class="nav-header">
+        <a href="{{ url('homepage') }}">
+            {{ include('@Core/Layout/logo.html.twig') }}
+        </a>
+    </div>
+
+
+    {% if routeExists('perfil') and perfil_visible %}
+        <div id='user-profile-link' class="user-profile-link">
+            <a href="{{ path('perfil') }}">
+                <img class="avatar pull-left" src="{{ app.user.fotoUrl }}" alt="Avatar">
+                <div><strong>{{ app.user.nombre }}</strong></div>
+                <small>Editar perfil</small>
+            </a>
+        </div>
+    {% endif %}
+
+
+    {{ knp_menu_render('main', {'currentClass': 'active', 'ancestorClass': 'active', 'allow_safe_labels': true})}}
+
+    {{ include('@Core/Menu/post_leftmenu.html.twig') }}
+</div>

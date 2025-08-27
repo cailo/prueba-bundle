@@ -1,0 +1,32 @@
+parameters:
+    siu.mapuche.api: 
+        base_uri: 'https://url/mapuche/rest/'
+        timeout: 10
+        connect_timeout: 5
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        public: false
+    SIU\MapucheBundle\:
+        resource: '../../*'
+        exclude: '../../{Tests}'
+    SIU\MapucheBundle\Controller\:
+        resource: '../../Controller'
+        tags:
+            - { name: controller.service_arguments }
+            - { name: monolog.logger, channel: bundle-mapuche }
+
+    SIU\MapucheBundle\Service\MapucheService:
+        arguments: [ '@mapuche.api.client' ]
+
+    SIU\MapucheBundle\Security\Role\MapucheRoleProvider:
+        tags:
+            - { name: huarpe.role.provider }
+
+    # https://symfony.com/doc/3.4/service_container.html#explicitly-configuring-services-and-arguments
+    mapuche.api.client:
+        class: GuzzleHttp\Client
+        arguments: ['%siu.mapuche.api%']
+

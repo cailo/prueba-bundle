@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+        <title>{% block title %}{{ nombre_institucion }} {% endblock %}</title>
+
+        {% block stylesheets %}
+            <link href="{{ asset('css/siu-js-app-launcher/app_launcher.css') }}" rel="stylesheet" media="screen">
+            
+            {% for file in encore_entry_css_files('main_css') %}
+                <link href="{{ util.url ~ file }}" rel="stylesheet" media="screen">
+            {% endfor %}
+            
+        {% endblock %}
+        
+        {% for file in encore_entry_js_files('base_js') %}
+            <script src="{{ util.url ~ file }}"></script>
+        {% endfor %}
+        
+
+        {#  estos scripts JS tienen que ejecutarse en forma global, no pude cargarlos via webpack.config.js   #}
+        <script src="{{ asset('js/siu-js-app-launcher/app_launcher.js') }}"></script>
+        {#  fin comment  #}
+
+        <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}" />
+    </head>
+
+    <body class="fixed-sidebar pace-done {{ login is defined  and login == true ? '' : 'mini-navbar' }}" style="background-color: {{ ambiente_color }}">
+        {% block body %}{% endblock %}
+        {% block javascripts %}{% endblock %}
+        
+{#        {{ piwik("setUserId", app.user.username) }}#}
+{#        {{ piwik_code() }}#}
+    </body>
+</html>

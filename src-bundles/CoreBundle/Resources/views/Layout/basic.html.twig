@@ -1,0 +1,27 @@
+{% set login =  login is not defined ? true : login %}
+
+{% extends app.request.headers.get('x-pjax') ?
+    '@Core/Layout/_layout_pjax.html.twig' : '@Core/Layout/_layout_default.html.twig'
+%}
+
+{% block container %}
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-xs-6 animated fadeIn vcenter">
+            {% block page_heading %}{% endblock %}
+        </div><!-- no borrar este comment: https://stackoverflow.com/questions/20547819/vertical-align-with-bootstrap-3
+    --><div class="col-xs-6 vcenter">
+            <img class="hidden-xs img-responsive miuni-logo" src="{{ asset('img/logos/logo-huarpe.png') }}"></img>
+            <img class="visible-xs-block img-responsive miuni-logo" src="{{ asset('img/logos/logo-huarpe-iso.png') }}"></img>
+        </div>
+    </div>
+
+    {% block messages %}
+        <div class="row">
+            {% include '@Core/Exception/messages.html.twig' with { 'hayboton': true, 'listamensajes': app.flashes } %}
+        </div>
+    {% endblock %}
+    
+    <div class="wrapper-content animated fadeInLeft">
+        {% block content %}{% endblock %}
+    </div>
+{% endblock %}

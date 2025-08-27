@@ -1,0 +1,27 @@
+<!-- Inicio de bloques activos Zona: "Secundario" -->
+<div class='bloques-zona-{{zona}} row'>
+{% for id, bloque in visibles %}
+    {{ include('@Core/Bloque/Zona/_bloque_secundario.html.twig', { 'id': id, 'bloque': bloque, 'zona': zona })}}
+{% endfor %}
+</div>
+<!-- Fin de bloques activos Zona: "Secundario" -->
+
+{% block javascripts %}
+<script>
+    $(function(){
+        $('.bloques-zona-{{zona}}').children('.bloque-contenedor').each(function(){
+            var url = $(this).attr("data-url");
+          	var href = $(this).hash;
+            if ( url != '') {
+            	// ajax load from data-url
+                $(this).load(url, function( response, status, xhr ) {
+                    if ( status == "error" ) {
+                        $(this).find('.loading-content').addClass('hidden');
+                        $(this).find('.error-message').removeClass('hidden').addClass('show');
+                    }
+                });
+            }
+        });
+    });
+</script>
+{% endblock %}

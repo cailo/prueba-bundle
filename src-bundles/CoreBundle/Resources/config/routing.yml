@@ -1,0 +1,24 @@
+homepage:
+    path:     /
+    defaults: { _controller: CoreBundle\Controller\CoreController::indexAction }
+
+logout:
+    path: /saml/logout
+
+bloque_render:
+    path: /bloque/{zona}/{bloqueId}
+    defaults: { _controller: CoreBundle\Controller\BloqueController::renderBloqueAction }
+
+bloque_orden:
+    path: /bloques/orden
+    defaults: { _controller: CoreBundle\Controller\BloqueController::persistOrdenAction }
+    methods: [POST]
+
+bloque_ocultar:
+    path: /bloques/ocultar
+    defaults: { _controller: CoreBundle\Controller\BloqueController::ocultarAction }
+    methods: [POST]
+
+tour_visto:
+    path: /tour/visto/{visto}
+    defaults: { _controller: CoreBundle\Controller\TourController::vistoAction, visto: true }

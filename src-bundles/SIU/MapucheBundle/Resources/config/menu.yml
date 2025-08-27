@@ -1,0 +1,31 @@
+core:
+    menu:
+        main:
+            items:
+                Recursos humanos:
+                    uri: '#'
+                    icon: glyphicon glyphicon-user
+                    orden: 5
+                    roles: [ ROLE_EMPLEADO ]
+                    children:
+                        Datos personales:
+                            route: mapuche_agente
+                            ajax: false
+                            roles: [ ROLE_EMPLEADO ]
+                        Datos familiares:
+                            route: mapuche_agente_familiares
+                            ajax: false
+                            roles: [ ROLE_EMPLEADO ]
+                        Relación Laboral:
+                            route: mapuche_recibos
+                            ajax: false
+                            extras:
+                                routes:
+                                  - mapuche_recibos
+                                  - mapuche_agente_cargos
+                                  - mapuche_agente_retencion
+                            roles: [ ROLE_EMPLEADO ]
+                        Vacaciones y Licencias:
+                            route: mapuche_vacaciones
+                            ajax: false
+                            roles: [ ROLE_EMPLEADO ]
